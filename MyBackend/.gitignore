@@ -1,0 +1,14 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+packages/
+*.tmp
+*.log
+*.cache
+
+# Exclude sensitive appsettings 
+appsettings.json
+appsettings.*.json
+!appsettings.Development.json
