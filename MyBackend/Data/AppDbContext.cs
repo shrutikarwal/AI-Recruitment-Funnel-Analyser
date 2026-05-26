@@ -12,5 +12,8 @@ namespace FunnelAnalyser.Data
 
         public DbSet<HrUser> HrUsers { get; set; }
         public DbSet<Job> Jobs { get; set;}
+        public DbSet<Candidate> Candidates { get; set; }
+
+        public DbSet<CandidateStageHistory> CandidateStageHistories { get; set; }
     }
 }

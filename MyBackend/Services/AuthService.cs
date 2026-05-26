@@ -1,7 +1,5 @@
 using System.Linq.Expressions;
-
-namespace FunnelAnalyser.Services
-{using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -9,12 +7,15 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 
+
 using FunnelAnalyser.Data;
 using FunnelAnalyser.Models;
 using FunnelAnalyser.DTOs;
+using FunnelAnalyser.Helpers;
 
 using Microsoft.Extensions.Configuration;
-
+namespace FunnelAnalyser.Services
+{
 public class AuthService : IAuthService
 {
     private readonly AppDbContext _context;
@@ -33,7 +34,7 @@ public class AuthService : IAuthService
         if (await _context.HrUsers.AnyAsync(x => x.Email == request.Email))
             return "Email already exists";
 
-        CreatePasswordHash(request.Password, out byte[] hash, out byte[] salt);
+        PasswordHelper.CreatePasswordHash(request.Password, out byte[] hash, out byte[] salt);
 
         var user = new HrUser
         {
@@ -64,7 +65,7 @@ public class AuthService : IAuthService
         if (user == null)
             return "User not found";
 
-        if (!VerifyPasswordHash(request.Password, user.PasswordHash, user.PasswordSalt))
+        if (!PasswordHelper.VerifyPasswordHash(request.Password, user.PasswordHash, user.PasswordSalt))
             return "Invalid password";
 
         return CreateToken(user);
@@ -95,7 +96,7 @@ public class AuthService : IAuthService
         if (user == null || user.ResetTokenExpiry < DateTime.UtcNow)
             return "Invalid or expired token";
 
-        CreatePasswordHash(request.NewPassword, out byte[] hash, out byte[] salt);
+        PasswordHelper.CreatePasswordHash(request.NewPassword, out byte[] hash, out byte[] salt);
 
         user.PasswordHash = Convert.ToBase64String(hash);
         user.PasswordSalt = Convert.ToBase64String(salt);
@@ -108,7 +109,7 @@ public class AuthService : IAuthService
     }
 
     // PASSWORD HASHING
-    private void CreatePasswordHash(string password, out byte[] hash, out byte[] salt)
+    /*private void CreatePasswordHash(string password, out byte[] hash, out byte[] salt)
     {
         using var hmac = new HMACSHA512();
         salt = hmac.Key;
@@ -121,7 +122,7 @@ public class AuthService : IAuthService
         var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(password));
 
         return computedHash.SequenceEqual(Convert.FromBase64String(storedHash));
-    }
+    } */
 
     // JWT TOKEN
     private string CreateToken(HrUser user)

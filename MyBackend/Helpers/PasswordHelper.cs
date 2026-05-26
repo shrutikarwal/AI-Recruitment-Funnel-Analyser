@@ -1,3 +1,5 @@
+namespace FunnelAnalyser.Helpers
+{
 public static class PasswordHelper
 {
     public static void CreatePasswordHash(string password, out byte[] hash, out byte[] salt)
@@ -15,4 +17,5 @@ public static class PasswordHelper
 
         return computedHash.SequenceEqual(Convert.FromBase64String(storedHash));
     }
+}
 }
