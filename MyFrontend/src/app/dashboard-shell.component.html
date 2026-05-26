@@ -1,0 +1,34 @@
+<div class="container">
+
+  <!-- TOP NAVBAR -->
+  <div class="navbar">
+    <div class="hamburger" (click)="toggleSidebar()">
+      ☰
+    </div>
+    <div class="title">
+      Funnel Analyzer
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" [class.open]="sidebarOpen">
+    <div class="item" (click)="goTo('dashboard')">
+      Dashboard
+    </div>
+    <div class="item" (click)="goTo('jobs')">
+      Jobs
+    </div>
+    <div class="item" (click)="goTo('predictions')">
+      Predictions
+    </div>
+    <div class="logout" (click)="logout()">
+      Logout
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

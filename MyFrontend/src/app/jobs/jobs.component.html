@@ -1,0 +1,53 @@
+<h2>Jobs Page</h2>
+<div class="jobs-wrapper">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search jobs..."
+        [(ngModel)]="searchText"
+        (input)="onSearchChange()"
+      />
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button
+        *ngFor="let page of [].constructor(totalPages()); let i = index"
+        (click)="changePage(i + 1)"
+        [class.active]="currentPage === i + 1"
+      >
+        {{ i + 1 }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- JOB CARDS -->
+  <div class="jobs-grid">
+
+    <div class="job-card" *ngFor="let job of paginatedJobs"
+        [routerLink]="['/jobs', job.id]">
+
+      <div class="job-header">
+        <h3>{{ job.title }}</h3>
+
+        <span
+          class="status"
+          [ngClass]="job.status === 'active' ? 'active' : 'closed'"
+        >
+          {{ job.status | uppercase }}
+        </span>
+      </div>
+
+      <p class="desc">{{ job.description }}</p>
+
+    </div>
+
+  </div>
+
+</div>

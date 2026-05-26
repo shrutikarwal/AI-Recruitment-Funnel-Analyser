@@ -1,0 +1,79 @@
+.container {
+  min-height: 100vh;
+  padding-top: 60px;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  z-index: 1000;
+}
+
+.hamburger {
+  font-size: 24px;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: -250px;
+  width: 250px;
+  height: calc(100% - 60px);
+  background: #222;
+  color: white;
+  transition: 0.3s;
+  padding-top: 20px;
+  z-index: 1000;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.item {
+  padding: 15px;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: #333;
+}
+
+/* LOGOUT BUTTON */
+.logout {
+  position: absolute;
+  bottom: 30px;
+  width: 90%;
+  padding: 10px;
+  background: white;
+  color: #111;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* CONTENT */
+.content {
+  padding: 20px;
+  transition: margin-left 0.3s;
+}
+.sidebar.open ~ .content {
+  margin-left: 250px;
+}

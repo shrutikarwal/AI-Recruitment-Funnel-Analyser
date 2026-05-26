@@ -1,0 +1,65 @@
+<h1>Welcome to Dashboard</h1>
+<h2 style="font-weight: normal;">
+  Get a complete overview of your recruitment process with real-time analytics and AI-driven insights.
+</h2>
+
+<div class="dashboard-container">
+  <div class="card">
+    <h3>Total Job Posts</h3>
+    <div class="value">{{ overviewData.totalJobPosts }}</div>
+  </div>
+  <div class="card">
+    <h3>Total Applications</h3>
+    <div class="value">{{ overviewData.totalApplications }}</div>
+  </div>
+  <div class="card">
+    <h3>Selected Applications</h3>
+    <div class="value">{{ overviewData.selectedApplications }}</div>
+    <div class="percentage" [ngClass]="overviewData.selectedApplicationsPercentage >= 0 ? 'positive' : 'negative'">
+      {{ overviewData.selectedApplicationsPercentage }}%
+    </div>
+  </div>
+  <div class="card">
+    <h3>Rejected Applications</h3>
+    <div class="value">{{ overviewData.rejectedApplications }}</div>
+    <div class="percentage" [ngClass]="overviewData.rejectedApplicationsPercentage >= 0 ? 'positive' : 'negative'">
+      {{ overviewData.rejectedApplicationsPercentage }}%
+    </div>
+  </div>
+</div>
+
+<div class="charts-section">
+  <app-chart-card
+    title="Recruitment Pipeline - Candidate Flow"
+    [chartType]="'bar'"
+    [labels]="funnelLabels"
+    [data]="funnelData"
+    [datasetLabel]="'Candidates Flow'"
+    [backgroundColor]="funnelColors"
+    [options]="funnelOptions"
+  >
+  </app-chart-card>
+
+  <app-chart-card
+    title="Dropout Analysis by Stage"
+    [chartType]="'bar'"
+    [labels]="dropoutLabels"
+    [data]="dropoutData"
+    [datasetLabel]="'Dropout Rate (%)'"
+    [backgroundColor]="dropoutColors"
+    [options]="dropoutOptions"
+  >
+  </app-chart-card>
+
+  <app-chart-card
+    title="Application Outcome Distribution"
+    [chartType]="'doughnut'"
+    [labels]="outcomeLabels"
+    [data]="outcomeData"
+    [datasetLabel]="'Application Outcomes'"
+    [backgroundColor]="outcomeColors"
+    [options]="outcomeOptions"
+  >
+  </app-chart-card>
+</div>
+

@@ -1,0 +1,14 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background: linear-gradient(
+    135deg,
+    #001f3f,
+    #003f7f,
+    #0074d9
+  );
+  color: white;
+  font-family: Arial, sans-serif;
+}
